@@ -1,0 +1,49 @@
+The LLM receives a **single text string** that contains:
+
+1. **System instructions** - "You are an agent with access to a weather tool..."
+2. **Task definition** - "If this query needs weather info, output ONLY the city name..."
+3. **Output format** - "Otherwise, output NONE"
+4. **The actual user query** - whatever value is in the `{user_input}` variable
+
+https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent
+
+curl --location 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent' \
+--header 'Content-Type: application/json' \
+--header 'x-goog-api-key: AIzaSyB2YNbD4UXbAJsYVFDiQ2pFj3NnkAOZ_vo' \
+--data '{
+  "contents" : [ {
+    "parts" : [ {
+      "text" : "You are an agent with access to a cricket.If this query needs cricket info, output ONLY the response.Otherwise, output no idea.User query: Tim kohli"
+    } ]
+  } ]
+}'
+
+{
+  "contents" : [ {
+    "parts" : [ {
+      "text" : "You are an agent with access to a cricket.If this query needs cricket info, output ONLY the response.Otherwise, output no idea.User query: Tim kohli"
+    } ]
+  } ]
+
+  {
+  "contents" : [ {
+    "parts" : [ {
+      "text" : "You are an agent with access to a weather tool get_weather(city).If this query needs weather info, output ONLY the city name.Otherwise, output NONE.User query: time in paris"
+    } ]
+  } ]
+}
+
+{
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "You are an agent with access to a weather tool get_weather(city).\nIf this query needs weather info, output ONLY the city name.\nOtherwise, output NONE.\nUser query: What's the weather in Tokyo?"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0
+  }
+}
