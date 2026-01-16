@@ -9,7 +9,7 @@ https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:ge
 
 curl --location 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent' \
 --header 'Content-Type: application/json' \
---header 'x-goog-api-key: AIzaSyB2YNbD4UXbAJsYVFDiQ2pFj3NnkAOZ_vo' \
+--header 'x-goog-api-key: AIzaSyB2YNbD4UXbAJsYVFDiQ2pFj3NnkAOZ' \
 --data '{
   "contents" : [ {
     "parts" : [ {
