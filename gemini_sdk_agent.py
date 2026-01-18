@@ -31,7 +31,7 @@ User query: {user_input}
 """
     # Generate text using Gemini
     response = gclient.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-2.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(temperature=0)
     )
@@ -51,7 +51,7 @@ Weather info: {weather_info}
 Write a natural response.
 """
     response = gclient.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-2.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(temperature=0.7)
     )

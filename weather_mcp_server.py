@@ -1,7 +1,7 @@
 from typing import Dict
 import httpx
-
 from mcp.server.fastmcp import FastMCP
+from gemini_lat_log_agent import get_lat_lon
 
 # Create MCP server
 mcp = FastMCP("Weather MCP Server")
@@ -21,18 +21,16 @@ async def get_weather(city: str) -> Dict:
     Get current weather for a city.
     """
     city_key = city.lower()
-
-    if city_key not in CITY_COORDS:
-        return {
-            "error": f"Unknown city '{city}'. Available: {', '.join(CITY_COORDS)}"
-        }
-
-    coords = CITY_COORDS[city_key]
+    print("city  ",city_key)
+    #coods= CITY_COORDS[city_key]
+    #coords = get_lat_lon(city_key)
+    citycordinate = get_lat_lon(city_key)
+    #print("city co ordinate is ",coords)
 
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
-        "latitude": coords["lat"],
-        "longitude": coords["lon"],
+        "latitude": citycordinate["lat"],
+        "longitude": citycordinate["lon"],
         "current_weather": True,
     }
 
@@ -42,7 +40,7 @@ async def get_weather(city: str) -> Dict:
         data = resp.json()
 
     current = data.get("current_weather", {})
-
+    print("Response is ",current)
     return {
         "city": city.title(),
         "temperature_c": current.get("temperature"),
